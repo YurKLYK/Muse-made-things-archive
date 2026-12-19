@@ -1,0 +1,535 @@
+diff --git a/apps/gui/skin_engine/ff7_cursor_data.h b/apps/gui/skin_engine/ff7_cursor_data.h
+new file mode 100644
+index 00000000..733c1e51
+--- /dev/null
++++ b/apps/gui/skin_engine/ff7_cursor_data.h
+@@ -0,0 +1,16 @@
++/* materia-ui hand cursor, downscaled 35x22 -> 18x11 RGB565.
++ * Private, non-commercial, unpublished build; materia-ui is MIT,
++ * see THIRD_PARTY_NOTICES.md in the yp3-ff7-player project. */
++static const unsigned short ff7_cursor[18 * 11] = {
++    0,0,0,0,0,0,6339,6371,6372,6371,6339,0,0,0,0,0,0,0,
++    0,0,4260,6339,8452,6371,16936,31727,38034,27469,14791,6371,6371,6339,6339,8452,8452,6372,
++    0,4260,16904,35921,31727,31695,46486,59196,65503,59164,50744,54938,59196,59164,59196,54938,42260,10565,
++    0,10565,38034,52825,46518,57083,63422,65503,61309,57083,50712,50744,59196,61277,59196,54938,33840,8485,
++    10565,27469,57083,54970,61277,65535,65535,61277,52825,52857,48599,31695,25388,23275,25356,23243,8484,0,
++    4260,33840,61277,54938,65503,65503,63422,57083,50744,46518,46486,35921,10565,6339,4260,4260,0,0,
++    4258,35953,48631,46518,54938,52857,50712,46486,42260,48631,31695,33840,12678,14823,6339,0,0,0,
++    10565,31727,42260,35953,40179,33808,35921,44373,29582,35953,21162,19017,16936,21162,8485,0,0,0,
++    0,14791,33808,25356,27501,19049,27469,33840,19017,25388,10597,8484,14791,12710,8485,0,0,0,
++    0,4260,10565,8452,10565,10565,16904,16904,8452,10565,2146,0,4260,4260,0,0,0,0,
++    0,0,4260,4260,4260,4260,6339,8452,4260,4260,0,0,0,0,0,0,0,0,
++};
+diff --git a/apps/gui/skin_engine/ff7_mascot_data.h b/apps/gui/skin_engine/ff7_mascot_data.h
+new file mode 100644
+index 00000000..c6adb31c
+--- /dev/null
++++ b/apps/gui/skin_engine/ff7_mascot_data.h
+@@ -0,0 +1,155 @@
++/* Generated from assets/sprites/noctis.png front row (user's own sprite).
++ * Private, non-commercial, unpublished build. Index 0 = transparent. */
++#define FF7_MASCOT_PALETTE_SIZE 23
++static const unsigned short ff7_mascot_palette[] = {
++0x0000,0x3186,0xd6ba,0x20c3,0x0022,0x1085,0x0024,0xff7d,0xffff,0x1089,0xcd14,0x1044,0x20c7,0xfe99,0x5a70,0x28e3,0x0001,0x18a3,0x2965,0x0843,0x2948,0x8064,0x2106};
++static const unsigned char ff7_mascot_frames[4][35][35] = {
++{
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,3,3,2,2,2,1,1,2,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,3,2,2,1,4,2,1,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,2,4,1,4,4,1,4,4,3,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,1,1,4,2,1,4,1,4,2,3,1,4,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,3,2,1,4,1,3,4,1,4,4,2,1,4,3,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,1,1,3,4,1,2,1,3,4,1,4,4,2,1,1,1,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,2,4,1,2,1,2,4,1,1,4,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,4,1,1,5,4,1,5,1,1,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,4,6,3,7,1,8,7,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,6,9,10,8,8,10,9,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,6,11,8,8,11,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,11,11,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,6,12,6,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,12,13,12,14,14,12,13,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,15,13,6,1,1,6,13,15,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,16,8,13,13,17,18,18,17,13,6,8,16,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,16,8,8,12,17,2,18,17,6,8,8,16,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,1,11,16,12,17,2,18,17,12,16,11,8,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,4,1,0,13,17,2,18,17,12,0,16,8,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,19,1,0,13,17,2,18,17,13,0,16,11,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,1,4,19,19,17,17,17,2,18,17,17,17,11,11,8,16,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,1,4,19,1,12,12,17,2,18,17,12,15,17,8,8,16,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,11,17,15,13,17,17,17,17,13,15,17,8,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,1,17,15,17,20,20,17,15,17,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,17,17,20,20,20,20,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,17,21,20,17,17,20,21,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,17,21,20,17,17,20,21,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,17,20,20,20,17,17,20,20,20,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,17,3,20,17,10,10,17,20,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,17,22,23,23,23,23,22,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++},
++{
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,4,4,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,2,4,1,4,4,1,1,3,3,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,4,4,1,1,2,1,2,4,4,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,4,2,2,2,2,2,2,2,2,3,1,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,1,2,2,4,1,2,4,2,2,2,1,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,3,4,1,2,4,1,2,1,4,4,1,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,4,1,1,1,1,4,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,1,4,1,8,1,7,8,1,8,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,11,1,1,10,8,8,10,8,1,11,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,12,6,11,8,8,8,1,1,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,13,13,6,11,6,6,6,15,15,6,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,16,6,15,13,12,12,6,6,6,12,12,12,6,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,16,12,15,13,12,6,18,18,6,13,13,12,6,6,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,16,11,6,6,12,6,2,18,6,13,13,6,6,6,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,16,8,8,11,16,12,6,2,2,6,13,13,16,11,11,16,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,16,11,8,8,16,12,12,6,2,6,13,6,16,11,4,16,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,16,11,8,16,0,13,12,6,18,6,6,13,16,4,19,4,16,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,16,11,16,12,13,6,18,18,6,13,6,16,19,19,4,16,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,6,13,6,2,18,6,15,15,6,16,4,16,16,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,15,13,6,2,2,6,6,6,6,0,16,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,15,13,6,2,2,6,20,20,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,2,2,6,6,20,20,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,20,6,6,6,20,20,20,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,20,20,20,6,6,20,6,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,20,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,20,20,20,6,20,20,20,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,15,6,15,10,6,20,20,20,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,22,20,10,10,6,20,20,6,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,22,22,22,20,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++},
++{
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,3,2,2,2,1,1,2,3,2,1,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,2,2,1,4,2,1,2,1,1,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,1,4,4,1,4,4,3,2,1,1,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,2,1,4,1,4,2,3,1,4,1,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,3,2,1,4,1,3,4,1,4,4,2,1,4,3,1,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,1,3,4,1,2,1,3,4,1,4,4,2,1,1,1,1,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,1,2,1,2,4,1,1,4,2,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,1,1,5,4,1,5,1,1,4,1,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,6,3,7,1,8,7,3,1,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,9,10,8,8,10,9,1,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,11,8,8,11,6,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,11,11,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,6,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,13,12,14,14,12,13,6,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,15,13,6,1,1,6,13,15,6,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,16,8,13,13,17,18,18,17,13,6,8,16,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,16,8,8,12,17,2,18,17,6,8,8,16,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,1,11,16,12,17,2,18,17,12,16,11,8,16,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,4,1,0,13,17,2,18,17,12,0,16,8,16,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,19,1,0,13,17,2,18,17,13,0,16,11,16,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,4,19,19,17,17,17,2,18,17,17,17,11,11,8,16,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,4,19,1,12,12,17,2,18,17,12,15,17,8,8,16,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,1,11,17,15,13,17,17,17,17,13,15,17,8,16,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,17,15,17,20,20,17,15,17,16,16,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,20,20,20,20,17,17,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,21,20,17,17,20,21,17,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,21,20,17,17,20,21,17,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,20,20,20,17,17,20,20,20,17,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,3,10,10,23,23,10,10,3,17,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,22,23,23,23,23,22,17,0,0,0,0,0,0,0,0,0,0,0,0},
++},
++{
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,4,4,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,3,3,1,1,4,4,1,4,2,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,4,4,2,1,2,1,1,4,4,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,3,2,2,2,2,2,2,2,2,4,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,1,2,2,2,4,2,1,4,2,2,1,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,1,4,4,1,2,1,4,2,1,4,3,1,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,4,1,1,1,1,4,4,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,8,1,3,7,1,8,1,4,1,8,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,1,11,1,8,10,8,8,10,1,1,11,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,1,1,1,8,8,8,11,6,12,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,6,15,15,6,6,11,11,6,13,13,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,6,15,12,12,13,6,6,12,12,13,15,6,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,6,15,12,13,13,6,18,18,6,12,13,15,12,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,6,6,6,13,13,6,18,2,6,12,6,6,11,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,16,11,11,16,13,13,6,2,2,6,12,16,11,8,8,16,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,16,4,11,16,6,13,6,2,6,12,12,16,8,8,11,16,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,16,4,19,4,16,13,6,6,18,6,12,13,0,16,8,11,16,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,16,4,19,19,16,6,13,6,18,18,6,13,12,16,11,16,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,16,16,4,16,6,15,15,6,18,2,6,13,6,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,16,0,6,6,6,6,2,2,6,13,15,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,20,20,6,2,2,6,13,15,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,20,20,6,6,2,2,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,20,20,20,6,6,6,20,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,6,20,6,6,20,20,20,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,20,6,6,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,20,20,20,6,20,20,20,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,20,20,20,6,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,6,20,20,6,20,20,20,22,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,20,22,22,22,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
++},
++};
+diff --git a/apps/gui/skin_engine/skin_display.c b/apps/gui/skin_engine/skin_display.c
+index a2ae149c..045cac89 100644
+--- a/apps/gui/skin_engine/skin_display.c
++++ b/apps/gui/skin_engine/skin_display.c
+@@ -73,6 +73,9 @@
+ static bool dirty[NB_SCREENS];
+ 
+ void skin_render(struct gui_wps *gwps, unsigned refresh_mode);
++#if defined(YP3_SL6801) && LCD_WIDTH == 128 && LCD_HEIGHT == 160
++static bool ff7_now_playing(void);
++#endif
+ 
+ bool skin_is_dirty(enum screen_type screen)
+ {
+@@ -99,11 +102,259 @@ void skin_update(enum skinnable_screens skin, enum screen_type screen,
+     if (cuesheet_update)
+         skin_request_full_update(skin);
+ 
++#if defined(YP3_SL6801) && LCD_WIDTH == 128 && LCD_HEIGHT == 160
++    /* materia UI is the default: core-drawn Now Playing, no theme
++     * selection needed (private build) */
++    if (skin == WPS && screen == SCREEN_MAIN)
++    {
++        (void)gwps; (void)update_type;
++        ff7_now_playing();
++        skin_mark_dirty(screen);
++        return;
++    }
++#endif
+     skin_render(gwps, skin_do_full_update(skin, screen) ?
+                         SKIN_REFRESH_ALL : update_type);
+     skin_mark_dirty(screen);
+ }
+ 
++#if defined(YP3_SL6801) && LCD_WIDTH == 128 && LCD_HEIGHT == 160
++/* FFVII materia Now Playing screen (private build, Stage B2).
++ * Core-drawn instead of the WPS skin so the materia UI is the
++ * default from first boot with no theme selection: per-pixel
++ * deep-blue gradient (backdrop files are disabled on this target,
++ * but core code needs no bitmap), thin silver frame, hand cursor,
++ * metadata, ATB-style progress tied to real playback position, and
++ * Noctis walking a reserved lane (y=64..98) at constant speed while
++ * playing, so he never covers text. Front row only, 1px and 1 frame
++ * per 120ms from current_tick, matching the PC simulator.
++ * No extra framebuffer, no heap allocation. */
++#include "ff7_mascot_data.h"
++#include "ff7_cursor_data.h"
++
++#define FF7_LANE_Y 64
++#define FF7_X_MIN 6
++#define FF7_X_MAX 87
++#define FF7_INK    LCD_RGBPACK(0xf0,0xf0,0xf4)
++#define FF7_LABEL  LCD_RGBPACK(0x38,0xc8,0xe8)
++#define FF7_MUTED  LCD_RGBPACK(0xa8,0xaa,0xbc)
++#define FF7_DIM    LCD_RGBPACK(0x72,0x74,0x8c)
++#define FF7_SILVER LCD_RGBPACK(0xec,0xee,0xf2)
++#define FF7_MID    LCD_RGBPACK(0x98,0x9a,0xa8)
++#define FF7_SHADOW LCD_RGBPACK(0x18,0x1a,0x48)
++
++static void ff7_px(int x, int y, fb_data c)
++{
++    if ((unsigned)x < LCD_WIDTH && (unsigned)y < LCD_HEIGHT)
++        *FBADDR(x, y) = c;
++}
++
++static void ff7_hline(int x, int y, int w, fb_data c)
++{
++    for (int i = 0; i < w; i++)
++        ff7_px(x + i, y, c);
++}
++
++static void ff7_vline(int x, int y, int h, fb_data c)
++{
++    for (int i = 0; i < h; i++)
++        ff7_px(x, y + i, c);
++}
++
++/* materia corner gradient, darkened for the small LCD:
++ * TL #000060 TR #000040 BL #000028 BR #000010, bilinear. */
++static void ff7_gradient(void)
++{
++    for (int y = 0; y < LCD_HEIGHT; y++)
++    {
++        int left  = 0x60 + (0x28 - 0x60) * y / (LCD_HEIGHT - 1);
++        int right = 0x40 + (0x10 - 0x40) * y / (LCD_HEIGHT - 1);
++        fb_data *row = FBADDR(0, y);
++        for (int x = 0; x < LCD_WIDTH; x++)
++        {
++            int b = left + (right - left) * x / (LCD_WIDTH - 1);
++            row[x] = LCD_RGBPACK(0, 0, b);
++        }
++    }
++}
++
++static void ff7_frame(void)
++{
++    /* thin silver bevel, inset 2px */
++    ff7_hline(2, 2, 124, FF7_SILVER);
++    ff7_hline(2, 3, 124, FF7_MID);
++    ff7_vline(2, 2, 156, FF7_SILVER);
++    ff7_vline(3, 2, 156, FF7_MID);
++    ff7_hline(2, 156, 124, FF7_MID);
++    ff7_hline(2, 157, 124, FF7_SHADOW);
++    ff7_vline(124, 2, 156, FF7_MID);
++    ff7_vline(125, 2, 156, FF7_SHADOW);
++    /* header divider + lane floor */
++    ff7_hline(6, 20, 116, FF7_MID);
++    ff7_hline(6, 99, 116, FF7_SHADOW);
++}
++
++/* text with 1px shadow, clipped to (x,y,w,14); marquee if too wide */
++static void ff7_text(int x, int y, int w, fb_data color,
++                     const char *str, bool marquee)
++{
++    if (!str || !*str)
++        return;
++    struct viewport vp;
++    lcd_init_viewport(&vp);
++    vp.x = x; vp.y = y; vp.width = w; vp.height = 14;
++    vp.font = screens[SCREEN_MAIN].getuifont();
++    vp.drawmode = DRMODE_FG;
++    vp.fg_pattern = color;
++    vp.bg_pattern = 0;
++    lcd_set_viewport(&vp);
++    int tw = 0, th = 0;
++    lcd_getstringsize((const unsigned char *)str, &tw, &th);
++    int off = 0;
++    if (marquee && tw > w)
++    {
++        int cycle = tw + 24;
++        off = (int)((current_tick / 10) % cycle); /* 1px / 100ms */
++    }
++    vp.fg_pattern = LCD_RGBPACK(0,0,0);
++    lcd_putsxy(1 - off, 1, (const unsigned char *)str);
++    if (off)
++        lcd_putsxy(1 - off + tw + 24, 1, (const unsigned char *)str);
++    vp.fg_pattern = color;
++    lcd_putsxy(-off, 0, (const unsigned char *)str);
++    if (off)
++        lcd_putsxy(-off + tw + 24, 0, (const unsigned char *)str);
++    lcd_set_viewport(NULL);
++}
++
++static void ff7_text_right(int x, int y, int w, fb_data color,
++                           const char *str)
++{
++    int tw = 0, th = 0;
++    struct viewport vp;
++    lcd_init_viewport(&vp);
++    vp.font = screens[SCREEN_MAIN].getuifont();
++    lcd_set_viewport(&vp);
++    lcd_getstringsize((const unsigned char *)str, &tw, &th);
++    lcd_set_viewport(NULL);
++    ff7_text(x + w - tw, y, tw, color, str, false);
++}
++
++static void ff7_fmt_time(char *buf, size_t sz, unsigned long ms)
++{
++    unsigned long s = ms / 1000;
++    snprintf(buf, sz, "%lu:%02lu", s / 60, s % 60);
++}
++
++static bool ff7_now_playing(void)
++{
++    struct wps_state *state = get_wps_state();
++    struct mp3entry *id3 = state ? state->id3 : NULL;
++    bool playing = (audio_status() & AUDIO_STATUS_PLAY) != 0;
++    bool paused = state && state->paused;
++    char buf[64], buf2[64];
++
++    lcd_set_viewport(NULL);
++    ff7_gradient();
++    ff7_frame();
++
++    ff7_text(10, 6, 80, FF7_LABEL, "NOW PLAYING", false);
++    ff7_text_right(88, 6, 32, FF7_INK,
++                   playing ? (paused ? "PAUSE" : "PLAY") : "STOP");
++
++    /* hand cursor */
++    for (int sy = 0; sy < 11; sy++)
++        for (int sx = 0; sx < 18; sx++)
++        {
++            unsigned short c = ff7_cursor[sy * 18 + sx];
++            if (c)
++                ff7_px(8 + sx, 27 + sy, (fb_data)c);
++        }
++
++    const char *title = (id3 && id3->title) ? id3->title :
++                        (id3 && id3->path[0] ? id3->path : "NO MUSIC");
++    const char *artist = (id3 && id3->artist) ? id3->artist :
++                         (id3 && id3->albumartist) ? id3->albumartist :
++                         "UNKNOWN ARTIST";
++    const char *album = (id3 && id3->album) ? id3->album : "UNKNOWN ALBUM";
++    ff7_text(30, 24, 88, FF7_INK, title, true);
++    ff7_text(30, 37, 88, FF7_LABEL, artist, true);
++    ff7_text(30, 50, 88, FF7_MUTED, album, true);
++
++    /* mascot lane y=64..98: reserved, nothing else drawn here */
++    long step = current_tick / 12; /* 120ms at HZ=100 */
++    int span = FF7_X_MAX - FF7_X_MIN;
++    int phase = (int)(step % (2 * span));
++    int mx = FF7_X_MIN + (phase <= span ? phase : 2 * span - phase);
++    int frame = playing && !paused ? (int)(step & 3) : 0;
++    if (!playing)
++        mx = FF7_X_MIN;
++    for (int sy = 0; sy < 35; sy++)
++    {
++        fb_data *row = FBADDR(mx, FF7_LANE_Y + sy);
++        const unsigned char *src = ff7_mascot_frames[frame][sy];
++        for (int sx = 0; sx < 35; sx++)
++            if (src[sx])
++                row[sx] = ff7_mascot_palette[src[sx] - 1];
++    }
++
++    unsigned long elapsed = id3 ? id3->elapsed : 0;
++    unsigned long length = id3 ? id3->length : 0;
++    ff7_fmt_time(buf, sizeof buf, elapsed);
++    ff7_text(10, 102, 40, FF7_INK, buf, false);
++    if (length > elapsed)
++    {
++        ff7_fmt_time(buf2, sizeof buf2, length - elapsed);
++        snprintf(buf, sizeof buf, "-%s", buf2);
++    }
++    else
++        snprintf(buf, sizeof buf, "-0:00");
++    ff7_text_right(78, 102, 40, FF7_INK, buf);
++    int amount = playlist_amount();
++    if (id3 && amount > 0)
++    {
++        snprintf(buf, sizeof buf, "%d/%d", id3->index + 1, amount);
++        ff7_text(52, 102, 32, FF7_MUTED, buf, false);
++    }
++
++    /* ATB-style progress: real playback position only */
++    ff7_hline(10, 116, 108, FF7_MID);
++    ff7_hline(10, 123, 108, FF7_SHADOW);
++    ff7_vline(10, 116, 8, FF7_MID);
++    ff7_vline(117, 116, 8, FF7_SHADOW);
++    int fill = length ? (int)(106ULL * elapsed / length) : 0;
++    if (fill > 106)
++        fill = 106;
++    static const unsigned char atb_g[6] = {0x94,0xfc,0xe0,0xb0,0x7c,0x58};
++    for (int i = 0; i < fill; i++)
++        for (int j = 0; j < 6; j++)
++            ff7_px(11 + i, 117 + j,
++                   LCD_RGBPACK(0x4c, atb_g[j], 0x6c));
++
++    static const char *rep_names[] =
++        {"REP OFF", "REP ALL", "REP ONE", "REP SHF", "REP A-B"};
++    int rep = global_settings.repeat_mode;
++    if (rep < 0 || rep > 4)
++        rep = 0;
++    snprintf(buf, sizeof buf, "%s%s", rep_names[rep],
++             global_settings.playlist_shuffle ? " SHF" : "");
++    ff7_text(10, 127, 64, FF7_MUTED, buf, false);
++    format_sound_value(buf, sizeof buf, SOUND_VOLUME,
++                       sound_current(SOUND_VOLUME));
++    snprintf(buf2, sizeof buf2, "VOL %s", buf);
++    ff7_text_right(74, 127, 44, FF7_MUTED, buf2);
++
++    struct mp3entry *nid3 = state ? state->nid3 : NULL;
++    const char *next = (nid3 && nid3->title) ? nid3->title :
++                       (nid3 && nid3->path[0] ? nid3->path : "-");
++    snprintf(buf, sizeof buf, "NEXT: %s", next);
++    ff7_text(10, 140, 108, FF7_DIM, buf, true);
++
++    lcd_update();
++    return true;
++}
++#endif
++
+ #ifdef AB_REPEAT_ENABLE
+ 
+ #define DIRECTION_RIGHT 1
+diff --git a/apps/settings.c b/apps/settings.c
+index ef77a799..2f4cc222 100644
+--- a/apps/settings.c
++++ b/apps/settings.c
+@@ -1001,6 +1001,22 @@ void settings_apply(bool read_disk)
+     if (read_disk)
+     {
+         char buf[MAX_PATH];
++#if defined(YP3_SL6801)
++        /* FFVII materia UI baked in as default (private build):
++         * ignore any saved theme/font/colour choice so first boot
++         * and config resets land on materia UI with no selection. */
++        strlcpy((char *)global_settings.font_file, "12-Sazanami-Mincho",
++                sizeof global_settings.font_file);
++        strlcpy((char *)global_settings.wps_file, "ff7materia",
++                sizeof global_settings.wps_file);
++        strlcpy((char *)global_settings.sbs_file, "ff7materia",
++                sizeof global_settings.sbs_file);
++        global_settings.fg_color = LCD_RGBPACK(0xf0, 0xf0, 0xf4);
++        global_settings.bg_color = LCD_RGBPACK(0x00, 0x00, 0x28);
++        global_settings.lss_color = LCD_RGBPACK(0x18, 0x18, 0x68);
++        global_settings.lse_color = LCD_RGBPACK(0x00, 0x00, 0x50);
++        global_settings.lst_color = LCD_RGBPACK(0x7c, 0xf4, 0xff);
++#endif
+         /* fonts need to be loaded before the WPS */
+         if (global_settings.font_file[0]
+             && global_settings.font_file[0] != '-') {
+diff --git a/apps/settings_list.c b/apps/settings_list.c
+index e0eda5e7..23c1cebe 100644
+--- a/apps/settings_list.c
++++ b/apps/settings_list.c
+@@ -337,8 +337,14 @@ static const int backlight_fade[] = {0,100,200,300,500,1000,2000,3000,5000,10000
+ static const char graphic_numeric[] = "graphic,numeric";
+ 
+ /* Default theme settings */
++#if defined(YP3_SL6801)
++/* FFVII materia UI is the default from first boot (private build) */
++#define DEFAULT_WPSNAME  "ff7materia"
++#define DEFAULT_SBSNAME  "ff7materia"
++#else
+ #define DEFAULT_WPSNAME  "cabbiev2"
+ #define DEFAULT_SBSNAME  "-"
++#endif
+ #define DEFAULT_FMS_NAME "cabbiev2"
+ 
+ #if LCD_HEIGHT <= 64
+@@ -371,6 +377,9 @@ static const char graphic_numeric[] = "graphic,numeric";
+ #define MIN_GLYPHS 50
+ #define MAX_GLYPHS 65540
+ 
++#if defined(YP3_SL6801) && !defined(DEFAULT_FONTNAME)
++#define DEFAULT_FONTNAME "12-Sazanami-Mincho"
++#endif
+ #ifndef DEFAULT_FONTNAME
+ /* ugly expansion needed */
+ #define _EXPAND2(x) #x
+@@ -411,12 +420,21 @@ static const char graphic_numeric[] = "graphic,numeric";
+ #endif
+ #endif /* HAVE_REMOTE_LCD */
+ 
++#if defined(YP3_SL6801)
++#define DEFAULT_THEME_FOREGROUND LCD_RGBPACK(0xf0, 0xf0, 0xf4)
++#define DEFAULT_THEME_BACKGROUND LCD_RGBPACK(0x00, 0x00, 0x28)
++#define DEFAULT_THEME_SELECTOR_START LCD_RGBPACK(0x18, 0x18, 0x68)
++#define DEFAULT_THEME_SELECTOR_END LCD_RGBPACK(0x00, 0x00, 0x50)
++#define DEFAULT_THEME_SELECTOR_TEXT LCD_RGBPACK(0x7c, 0xf4, 0xff)
++#define DEFAULT_THEME_SEPARATOR  LCD_RGBPACK(0x98, 0x9a, 0xa8)
++#else
+ #define DEFAULT_THEME_FOREGROUND LCD_RGBPACK(0xce, 0xcf, 0xce)
+ #define DEFAULT_THEME_BACKGROUND LCD_RGBPACK(0x00, 0x00, 0x00)
+ #define DEFAULT_THEME_SELECTOR_START LCD_RGBPACK(0xff, 0xeb, 0x9c)
+ #define DEFAULT_THEME_SELECTOR_END LCD_RGBPACK(0xb5, 0x8e, 0x00)
+ #define DEFAULT_THEME_SELECTOR_TEXT LCD_RGBPACK(0x00, 0x00, 0x00)
+ #define DEFAULT_THEME_SEPARATOR  LCD_RGBPACK(0x80, 0x80, 0x80)
++#endif
+ 
+ #define DEFAULT_BACKDROP    BACKDROP_DIR "/cabbiev2.bmp"
+ 

@@ -1,0 +1,8 @@
+build/
+build-cmake/
+*.o
+yp3ff7-sim
+yp3ff7-tests
+yp3ff7.cfg
+screenshot.bmp
+__pycache__/
