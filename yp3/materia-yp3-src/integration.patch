@@ -1,0 +1,699 @@
+diff --git a/apps/SOURCES b/apps/SOURCES
+index af692315..fa23cffa 100644
+--- a/apps/SOURCES
++++ b/apps/SOURCES
+@@ -16,6 +16,20 @@ gesture.c
+ #endif
+ language.c
+ main.c
++#ifdef MATERIA_DEVICE
++materia/device/materia_device.c
++materia/device/catalog.c
++materia/device/file_compat.c
++materia/device/sprite_asset.c
++materia/src/album_art.c
++materia/src/app.c
++materia/src/dsp.c
++materia/src/fb.c
++materia/src/font.c
++materia/src/input.c
++materia/src/player.c
++materia/src/sprite.c
++#endif
+ #ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
+ module_arena.c
+ #endif
+diff --git a/apps/codec_thread.c b/apps/codec_thread.c
+index 5c170362..6953e89a 100644
+--- a/apps/codec_thread.c
++++ b/apps/codec_thread.c
+@@ -1,3 +1,6 @@
++#ifdef MATERIA_PERF
++#include "materia/device/perf.h"
++#endif
+ /***************************************************************************
+  *             __________               __   ___.
+  *   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+@@ -20,6 +23,9 @@
+  *
+  ****************************************************************************/
+ 
++#ifdef MATERIA_DEVICE
++#include "materia/device/materia_device.h"
++#endif
+ #include "config.h"
+ #include "system.h"
+ #include "kernel.h"
+@@ -321,10 +327,22 @@ static void codec_pcmbuf_insert_callback(
+         }
+         else
+         {
++#ifdef MATERIA_DEVICE
++            int16_t *materia_pcm = dst.p16out;
++#endif
++#ifdef MATERIA_PERF
++    uint32_t perf_start = materia_perf_start();
++#endif
+             dsp_process(ci.dsp, &src, &dst, true);
++#ifdef MATERIA_PERF
++    materia_perf_end(MATERIA_DSP, perf_start);
++#endif
+ 
+             if (dst.remcount > 0)
+             {
++#ifdef MATERIA_DEVICE
++                materia_process_audio(materia_pcm, dst.remcount);
++#endif
+                 pcmbuf_write_complete(dst.remcount, ci.id3->elapsed,
+                                       ci.id3->offset);
+             }
+@@ -353,7 +371,13 @@ static bool codec_advance_buffer_counters(size_t amount)
+ /* copy up-to size bytes into ptr and return the actual size copied */
+ static size_t codec_filebuf_callback(void *ptr, size_t size)
+ {
++#ifdef MATERIA_PERF
++    uint32_t perf_start = materia_perf_start();
++#endif
+     ssize_t copy_n = bufread(ci.audio_hid, size, ptr);
++#ifdef MATERIA_PERF
++    materia_perf_end(MATERIA_FILE, perf_start);
++#endif
+ 
+     /* Nothing requested OR nothing left */
+     if (copy_n <= 0)
+@@ -372,7 +396,13 @@ static void * codec_request_buffer_callback(size_t *realsize, size_t reqsize)
+     ssize_t ret;
+     void *ptr;
+ 
++#ifdef MATERIA_PERF
++    uint32_t perf_start = materia_perf_start();
++#endif
+     ret = bufgetdata(ci.audio_hid, reqsize, &ptr);
++#ifdef MATERIA_PERF
++    materia_perf_end(MATERIA_FILE, perf_start);
++#endif
+     if (ret >= 0)
+         copy_n = MIN((size_t)ret, reqsize);
+     else
+@@ -620,6 +650,9 @@ static void run_codec(void)
+ #endif
+     }
+ 
++#ifdef MATERIA_PERF
++    materia_perf_decoder(thread_self());
++#endif
+     status = codec_run_proc();
+ #ifdef HAVE_DEVLOG
+     if (!encoder)
+diff --git a/apps/gui/skin_engine/skin_display.c b/apps/gui/skin_engine/skin_display.c
+index a2ae149c..10a2563a 100644
+--- a/apps/gui/skin_engine/skin_display.c
++++ b/apps/gui/skin_engine/skin_display.c
+@@ -91,6 +91,11 @@ void skin_mark_dirty(enum screen_type screen)
+ void skin_update(enum skinnable_screens skin, enum screen_type screen,
+                  unsigned int update_type)
+ {
++#ifdef MATERIA_DEVICE
++    (void)skin;
++    (void)screen;
++    (void)update_type;
++#else
+     struct gui_wps *gwps = skin_get_gwps(skin, screen);
+     /* This maybe shouldnt be here,
+      * This is also safe for skined screen which dont use the id3 */
+@@ -102,6 +107,7 @@ void skin_update(enum skinnable_screens skin, enum screen_type screen,
+     skin_render(gwps, skin_do_full_update(skin, screen) ?
+                         SKIN_REFRESH_ALL : update_type);
+     skin_mark_dirty(screen);
++#endif
+ }
+ 
+ #ifdef AB_REPEAT_ENABLE
+diff --git a/apps/gui/splash.c b/apps/gui/splash.c
+index 2341f108..f7c8df69 100644
+--- a/apps/gui/splash.c
++++ b/apps/gui/splash.c
+@@ -83,6 +83,7 @@ static long progress_next_tick, talked_tick;
+  *  where as "\n\n" will break a line and add a blank line
+  *  "\t\t" would break a line and add a total of 4 spaces to the next line
+ */
++#ifndef MATERIA_DEVICE
+ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
+                             struct viewport *vp, int addl_lines)
+ {
+@@ -364,8 +365,14 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
+     return true; /* needs update */
+ }
+ 
++#endif
++
+ void splashf(int ticks, const char *fmt, ...)
+ {
++#ifdef MATERIA_DEVICE
++    (void)ticks;
++    (void)fmt;
++#else
+     va_list ap;
+ 
+     /* fmt may be a so called virtual pointer. See settings.h. */
+@@ -399,6 +406,7 @@ void splashf(int ticks, const char *fmt, ...)
+     }
+     if (ticks)
+         sleep(ticks);
++#endif
+ }
+ 
+ /* set delay before progress meter is shown */
+@@ -411,6 +419,11 @@ void splash_progress_set_delay(long delay_ticks)
+ /* splash a progress meter */
+ void splash_progress(int current, int total, const char *fmt, ...)
+ {
++#ifdef MATERIA_DEVICE
++    (void)current;
++    (void)total;
++    (void)fmt;
++#else
+     va_list ap;
+     int vp_flag = VP_FLAG_VP_DIRTY;
+     /* progress update tick */
+@@ -465,4 +478,5 @@ void splash_progress(int current, int total, const char *fmt, ...)
+ 
+         screen->set_viewport(last_vp);
+     }
++#endif
+ }
+diff --git a/apps/gui/usb_screen.c b/apps/gui/usb_screen.c
+index 20739e75..1305e901 100644
+--- a/apps/gui/usb_screen.c
++++ b/apps/gui/usb_screen.c
+@@ -20,6 +20,9 @@
+ 
+ #include <stdio.h>
+ #include <stdbool.h>
++#ifdef MATERIA_DEVICE
++#include "../materia/device/materia_device.h"
++#endif
+ #include "action.h"
+ #include "font.h"
+ #ifdef HAVE_REMOTE_LCD
+@@ -235,6 +238,10 @@ static void usb_screens_draw(struct usb_screen_vps_t *usb_screen_vps_ar)
+ 
+ void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
+ {
++#ifdef MATERIA_DEVICE
++    (void)early_usb;
++    materia_usb_wait(seqnum);
++#else
+ #ifdef SIMULATOR /* the sim allows toggling USB fast enough to overflow viewportmanagers stack */
+     static bool in_usb_screen = false;
+     if (in_usb_screen)
+@@ -326,4 +333,5 @@ void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
+ #ifdef SIMULATOR
+     in_usb_screen = false;
+ #endif
++#endif
+ }
+diff --git a/apps/main.c b/apps/main.c
+index 1dcc992d..ad227340 100644
+--- a/apps/main.c
++++ b/apps/main.c
+@@ -57,6 +57,9 @@
+ #include "rolo.h"
+ #include "screens.h"
+ #include "usb_screen.h"
++#ifdef MATERIA_DEVICE
++#include "materia/device/materia_device.h"
++#endif
+ #include "power.h"
+ #include "talk.h"
+ #include "plugin.h"
+@@ -185,6 +188,9 @@ int main(void)
+     CHART(">init");
+     init();
+     CHART("<init");
++#ifdef MATERIA_DEVICE
++    materia_run();
++#else
+     FOR_NB_SCREENS(i)
+     {
+         screens[i].clear_display();
+@@ -261,12 +267,16 @@ int main(void)
+ #endif
+     CHART(">root_menu");
+     root_menu();
++#endif
+ }
+ 
+ /* The disk isn't ready at boot, rblogo is stored in bin and erased after boot */
+ int show_logo_boot( void ) INIT_ATTR;
+ int show_logo_boot( void )
+ {
++#ifdef MATERIA_DEVICE
++    return 0;
++#else
+     unsigned char version[32];
+     int font_h, ver_w;
+     snprintf(version, sizeof(version), "Ver. %s", rbversion);
+@@ -316,6 +326,7 @@ int show_logo_boot( void )
+     sleep(HZ); /* sim is too fast to see logo */
+ #endif
+     return 0;
++#endif
+ }
+ 
+ #ifdef HAVE_DIRCACHE
+@@ -366,7 +377,7 @@ static int INIT_ATTR init_dircache(bool preinit)
+ }
+ #endif /* HAVE_DIRCACHE */
+ 
+-#ifdef HAVE_TAGCACHE
++#if defined(HAVE_TAGCACHE) && !defined(MATERIA_DEVICE)
+ static void init_tagcache(void) INIT_ATTR;
+ static void init_tagcache(void)
+ {
+@@ -560,9 +571,11 @@ static void init(void)
+ 
+     settings_reset();
+ 
++#ifndef MATERIA_DEVICE
+     CHART(">show_logo");
+     show_logo_boot();
+     CHART("<show_logo");
++#endif
+ #ifndef HAVE_BUILTIN_LANGUAGE_ONLY
+     lang_init(core_language_builtin, language_strings,
+               LANG_LAST_INDEX_IN_ARRAY);
+@@ -608,6 +621,7 @@ static void init(void)
+     piezo_init();
+ #endif
+ 
++#ifndef MATERIA_DEVICE
+     /* Keep the order of this 3 (viewportmanager handles statusbars)
+      * Must be done before any code uses the multi-screen API */
+     CHART(">gui_syncstatusbar_init");
+@@ -622,10 +636,12 @@ static void init(void)
+     CHART(">viewportmanager_init");
+     viewportmanager_init();
+     CHART("<viewportmanager_init");
++#endif
+ 
+     CHART(">storage_init");
+     rc = storage_init();
+     CHART("<storage_init");
++#ifndef MATERIA_DEVICE
+     if(rc)
+     {
+         lcd_clear_display();
+@@ -636,6 +652,7 @@ static void init(void)
+         dbg_ports();
+         panicf("ata: %d", rc);
+     }
++#endif
+ 
+ #if defined(NEED_ATA_POWER_BATT_MEASURE) && \
+     (CONFIG_CHARGING <= CHARGING_MONITOR)
+@@ -679,6 +696,7 @@ static void init(void)
+         CHART(">disk_mount_all");
+         rc = disk_mount_all();
+         CHART("<disk_mount_all");
++#ifndef MATERIA_DEVICE
+         if (rc<=0)
+         {
+             int line=0;
+@@ -737,14 +755,19 @@ static void init(void)
+             }
+ #endif
+         }
++#else
++        (void)rc;
++#endif
+     }
+ 
+     pcm_init();
+     dsp_init();
+ 
++#ifndef MATERIA_DEVICE
+     CHART(">settings_load");
+     settings_load();
+     CHART("<settings_load");
++#endif
+ #ifdef HAVE_DEVLOG
+     dev_settings_loaded();
+ #endif
+@@ -780,15 +803,20 @@ static void init(void)
+ #endif /* HAVE_TAGCACHE */
+ #endif /* HAVE_DIRCACHE */
+ 
++#ifdef MATERIA_DEVICE
++    global_settings.max_files_in_playlist = YP3_MAX_TRACKS;
++    settings_apply(false);
++#else
+     CHART(">settings_apply(true)");
+     settings_apply(true);
+     CHART("<settings_apply(true)");
++#endif
+ #ifdef HAVE_DIRCACHE
+     CHART(">init_dircache(false)");
+     init_dircache(false);
+     CHART("<init_dircache(false)");
+ #endif
+-#ifdef HAVE_TAGCACHE
++#if defined(HAVE_TAGCACHE) && !defined(MATERIA_DEVICE)
+     CHART(">init_tagcache");
+     init_tagcache();
+     CHART("<init_tagcache");
+@@ -805,15 +833,19 @@ static void init(void)
+     }
+ #endif
+     playlist_init();
++#ifndef MATERIA_DEVICE
+     tree_mem_init();
+     filetype_init();
+ 
+     shortcuts_init();
++#endif
+ 
+     CHART(">audio_init");
+     audio_init();
+     CHART("<audio_init");
+-    talk_announce_voice_invalid(); /* notify user w/ voice prompt if voice file invalid */
++#ifndef MATERIA_DEVICE
++    talk_announce_voice_invalid();
++#endif
+ #ifdef HAVE_BLUETOOTH
+     bluetooth_init();
+ #endif
+@@ -842,9 +874,11 @@ static void init(void)
+     check_bootfile(false); /* remember write time and filesize */
+     CHART(">check_bootfile(false)");
+ #endif
++#ifndef MATERIA_DEVICE
+     CHART("<settings_apply_skins");
+     settings_apply_skins();
+     CHART(">settings_apply_skins");
++#endif
+ }
+ 
+ #ifdef CPU_PP
+diff --git a/apps/pcmbuf.c b/apps/pcmbuf.c
+index 0c2a6c1c..fb2fb659 100644
+--- a/apps/pcmbuf.c
++++ b/apps/pcmbuf.c
+@@ -1,3 +1,6 @@
++#ifdef MATERIA_PERF
++#include "materia/device/perf.h"
++#endif
+ /***************************************************************************
+  *             __________               __   ___.
+  *   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+@@ -922,6 +925,10 @@ static void pcmbuf_pcm_callback(const void **start, size_t *size)
+     }
+ 
+     /*- Process the new one -*/
++#ifdef MATERIA_PERF
++    if (desc && index == chunk_widx && !fade_out_complete)
++        materia_perf_starved(track_change);
++#endif
+ #ifdef HAVE_DEVLOG
+     if (index == chunk_widx && !fade_out_complete)
+         dev_pcm_starved(track_change);  /* ran dry: an underrun, or a track's end */
+diff --git a/apps/settings.c b/apps/settings.c
+index ef77a799..4655890a 100644
+--- a/apps/settings.c
++++ b/apps/settings.c
+@@ -1185,10 +1185,12 @@ void settings_apply(bool read_disk)
+ #if defined(HAVE_RECORDING)
+     enc_global_settings_apply();
+ #endif
++#ifndef MATERIA_DEVICE
+     /* already called with THEME_STATUSBAR in settings_apply_skins() */
+     CHART(">viewportmanager_theme_changed");
+     viewportmanager_theme_changed(THEME_UI_VIEWPORT|THEME_LANGUAGE|THEME_BUTTONBAR);
+     CHART("<viewportmanager_theme_changed");
++#endif
+ }
+ 
+ /*
+diff --git a/firmware/core_alloc.c b/firmware/core_alloc.c
+index cd43d4c5..7043341d 100644
+--- a/firmware/core_alloc.c
++++ b/firmware/core_alloc.c
+@@ -18,6 +18,9 @@
+  *
+  ****************************************************************************/
+ #include "config.h"
++#ifdef MATERIA_PERF
++#include "../apps/materia/device/perf.h"
++#endif
+ #include <string.h>
+ #include "system.h"
+ #include "core_alloc.h"
+@@ -89,12 +92,26 @@ void core_allocator_init(void)
+  *       like disc input/output. */
+ int core_alloc(size_t size)
+ {
++#ifdef MATERIA_PERF
++    uint32_t perf_start = materia_perf_start();
++    int result = buflib_alloc_ex(&core_ctx, size, NULL);
++    materia_perf_end(MATERIA_ALLOC, perf_start);
++    return result;
++#else
+     return buflib_alloc_ex(&core_ctx, size, NULL);
++#endif
+ }
+ 
+ int core_alloc_ex(size_t size, struct buflib_callbacks *ops)
+ {
++#ifdef MATERIA_PERF
++    uint32_t perf_start = materia_perf_start();
++    int result = buflib_alloc_ex(&core_ctx, size, ops);
++    materia_perf_end(MATERIA_ALLOC, perf_start);
++    return result;
++#else
+     return buflib_alloc_ex(&core_ctx, size, ops);
++#endif
+ }
+ 
+ #if defined(HAVE_CORE_ALLOC_TOP) && CONFIG_BUFLIB_BACKEND == BUFLIB_BACKEND_MEMPOOL
+diff --git a/firmware/export/config/yp3.h b/firmware/export/config/yp3.h
+index d43aa9ed..2ce9e4ef 100644
+--- a/firmware/export/config/yp3.h
++++ b/firmware/export/config/yp3.h
+@@ -99,6 +99,9 @@
+ /* External power is the only cable signal (PC and wall charger look the
+  * same): connect at once and enter USB mode on the first host request. */
+ #define USB_DETECT_BY_REQUEST
++#ifdef MATERIA_PERF
++#define HAVE_THREAD_CPU_ACCOUNTING
++#endif
+ #ifdef YP3_DEV
+ #define HAVE_DEVLOG             /* devlog.h; the ring: dev-yp3.c */
+ /* CPU time per thread and in WFI for the dev shell's "load"
+diff --git a/firmware/panic.c b/firmware/panic.c
+index 5c8234a2..64f97327 100644
+--- a/firmware/panic.c
++++ b/firmware/panic.c
+@@ -97,6 +97,8 @@ void panicf( const char *fmt, ...)
+     vsnprintf( panic_buf, sizeof(panic_buf), fmt, ap );
+     va_end( ap );
+ 
++/* Preserve logging and recovery without borrowing the LCD from Materia. */
++#ifndef MATERIA_DEVICE
+     lcd_set_viewport(NULL);
+ 
+     int y = 1;
+@@ -128,6 +130,7 @@ void panicf( const char *fmt, ...)
+ #endif
+ 
+     lcd_update();
++#endif
+     DEBUGF("%s", panic_buf);
+ #ifdef HAVE_DEVLOG
+     dev_log("PANIC: %s", panic_buf);   /* survives the return to the loader */
+diff --git a/firmware/target/arm/sl6801/kernel-sl6801.c b/firmware/target/arm/sl6801/kernel-sl6801.c
+index 569768a6..0a2e1a26 100644
+--- a/firmware/target/arm/sl6801/kernel-sl6801.c
++++ b/firmware/target/arm/sl6801/kernel-sl6801.c
+@@ -10,6 +10,8 @@
+ #include "regs/cortex-m/cm_systick.h"
+ #ifdef YP3_DEV
+ #include "dev-yp3.h"
++#endif
++#if defined(YP3_DEV) || defined(MATERIA_PERF)
+ #include "../kernel/thread-internal.h"
+ #endif
+ 
+@@ -287,7 +289,7 @@ void systick_handler(void)
+ }
+ #endif
+ 
+-#ifdef YP3_DEV
++#ifdef HAVE_THREAD_CPU_ACCOUNTING
+ /* CPU time per thread for the dev shell's "load": switch_thread() charges
+  * the time since its last call to the thread it switches away from (slot
+  * MAXTHREADS: the scheduler, including the idle loop). Interrupts count
+@@ -297,11 +299,28 @@ static unsigned long thread_us[MAXTHREADS + 1], account_t0;
+ void thread_cpu_account(int slot)
+ {
+     unsigned long now = sl6801_us();
++#ifdef YP3_DEV
+     yp3_switches += slot >= 0;
++#endif
+     thread_us[slot < 0 ? MAXTHREADS : slot] += now - account_t0;
+     account_t0 = now;
+ }
+ 
++#ifdef MATERIA_PERF
++#ifndef YP3_DEV
++unsigned long yp3_idle_us;
++#endif
++unsigned long yp3_thread_time_us(unsigned int id)
++{
++    unsigned int slot = THREAD_ID_SLOT(id);
++    if (!id || slot >= MAXTHREADS)
++        return 0;
++    unsigned long active = thread_self() == id ? sl6801_us() - account_t0 : 0;
++    return thread_us[slot] + active;
++}
++#endif
++
++#ifdef YP3_DEV
+ /* Log each thread's share of the next SECS seconds (0.5% or more) */
+ void yp3_dev_thread_load(int secs)
+ {
+@@ -348,3 +367,4 @@ void yp3_dev_thread_load(int secs)
+     }
+ }
+ #endif
++#endif /* HAVE_THREAD_CPU_ACCOUNTING */
+diff --git a/firmware/target/arm/sl6801/system-target.h b/firmware/target/arm/sl6801/system-target.h
+index 97fca6b3..634fd4c1 100644
+--- a/firmware/target/arm/sl6801/system-target.h
++++ b/firmware/target/arm/sl6801/system-target.h
+@@ -14,6 +14,9 @@ void sl6801_clock_gate_disable(unsigned id);
+ /* core_sleep() that also counts the microseconds spent in WFI, for the dev
+  * shell's "load" (system-arm-micro.h leaves it to the target) */
+ extern unsigned long yp3_idle_us;
++#ifdef MATERIA_PERF
++unsigned long yp3_thread_time_us(unsigned int id);
++#endif
+ static inline void core_sleep(void)
+ {
+     unsigned long t0 = *(volatile unsigned long *)SL6801_COUNTER_LO;
+diff --git a/firmware/target/arm/sl6801/yp3/lcd-yp3.c b/firmware/target/arm/sl6801/yp3/lcd-yp3.c
+index e313f4ff..54133683 100644
+--- a/firmware/target/arm/sl6801/yp3/lcd-yp3.c
++++ b/firmware/target/arm/sl6801/yp3/lcd-yp3.c
+@@ -4,6 +4,9 @@
+  * first, the panel wants the high byte first), so updates DMA it unchanged
+  * into the controller FIFO. Cold init sends the panel's init command
+  * stream; commands use PIO. */
++#ifdef MATERIA_PERF
++#include "../../../../../apps/materia/device/perf.h"
++#endif
+ #include "config.h"
+ #include "lcd.h"
+ #include "events.h"
+@@ -702,25 +705,94 @@ static void update_rows(int top, int bottom)
+     bool lock = dma_irq_mode && irq_enabled() && get_interrupt_number() == 0;
+     if (lock)
+         mutex_lock(&lcd_mtx);
+-    if (lcd_state == LCD_READY &&
++    if (lcd_state == LCD_READY
+ #ifdef HAVE_LCD_ENABLE
+-        lcd_on &&               /* inside the lock: never into a sleeping
+-                                   panel */
++        && lcd_on
+ #endif
+-        push_rows((const fb_data *)lcd_framebuffer_default.fb_ptr, top,
+-                  bottom))
+-        lcd_state = LCD_FAILED;
++        ) {
++#ifdef MATERIA_PERF
++        uint32_t start = materia_perf_start();
++#endif
++        int result = push_rows((const fb_data *)lcd_framebuffer_default.fb_ptr, top, bottom);
++        if (result)
++            lcd_state = LCD_FAILED;
++#ifdef MATERIA_PERF
++        else {
++            int first = top < 0 ? 0 : top;
++            int last = bottom > LCD_HEIGHT ? LCD_HEIGHT : bottom;
++            if (last > first)
++                materia_perf_lcd(start, (unsigned int)(last - first));
++        }
++#endif
++    }
+     if (lock)
+         mutex_unlock(&lcd_mtx);
+ }
+ 
++#ifdef MATERIA_DEVICE
++/* Serialize the shared framebuffer with the panel-wake transfer. */
++void materia_lcd_lock(void);
++void materia_lcd_unlock(void);
++void materia_lcd_lock(void)
++{
++    if (dma_irq_mode)
++        mutex_lock(&lcd_mtx);
++}
++
++void materia_lcd_unlock(void)
++{
++    if (dma_irq_mode)
++        mutex_unlock(&lcd_mtx);
++}
++#endif
++
++/* Push a sub-rectangle: the panel window supports x/width, rows are
++ * strided in the framebuffer so each row is its own DMA transfer.
++ * Caller aligns x/width to even pixels (DMA bytes multiple of 4);
++ * anything else falls back to full-width rows. */
++static LCD_RAMCODE int push_rect(const fb_data *fb, int x, int y,
++                                 int width, int height)
++{
++    if (push_window((uint32_t)x, (uint32_t)y, (uint32_t)width,
++                    (uint32_t)height))
++        return -1;
++    for (int row = 0; row < height; ++row) {
++        const uint8_t *p = (const uint8_t *)(fb + LCD_WIDTH * (y + row) + x);
++        if (push_dma(p, (uint32_t)width * sizeof(fb_data)))
++            return -1;
++    }
++    return 0;
++}
++
+ void lcd_update_rect(int x, int y, int width, int height)
+ {
+     if (lcd_state != LCD_READY || width <= 0 || height <= 0 ||
+         x >= LCD_WIDTH || x + width <= 0)
+         return;
+-
+-    update_rows(y, y + height);
++    if (y < 0) { height += y; y = 0; }
++    if (y + height > LCD_HEIGHT) height = LCD_HEIGHT - y;
++    if (height <= 0)
++        return;
++    if (x <= 0 && width >= LCD_WIDTH) {
++        update_rows(y, y + height);
++        return;
++    }
++    if ((x & 1) || (width & 1) || x < 0 || x + width > LCD_WIDTH) {
++        update_rows(y, y + height);
++        return;
++    }
++    bool lock = dma_irq_mode && irq_enabled() && get_interrupt_number() == 0;
++    if (lock)
++        mutex_lock(&lcd_mtx);
++    if (lcd_state == LCD_READY
++#ifdef HAVE_LCD_ENABLE
++        && lcd_on
++#endif
++        && push_rect((const fb_data *)lcd_framebuffer_default.fb_ptr,
++                     x, y, width, height))
++        lcd_state = LCD_FAILED;
++    if (lock)
++        mutex_unlock(&lcd_mtx);
+ }
+ 
+ void lcd_update(void)

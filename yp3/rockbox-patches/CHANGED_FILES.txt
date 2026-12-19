@@ -1,0 +1,5 @@
+A	apps/gui/skin_engine/ff7_cursor_data.h
+A	apps/gui/skin_engine/ff7_mascot_data.h
+M	apps/gui/skin_engine/skin_display.c
+M	apps/settings.c
+M	apps/settings_list.c
