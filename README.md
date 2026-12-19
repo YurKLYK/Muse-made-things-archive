@@ -12,6 +12,7 @@
 - `prism-front-prototype/` — 同プロトタイプ（HTML）。
 - `switchbridge/` — SwitchBridge（Windows、映像/音声キャプチャ）。
 - `yp3-sprite-template/` — YP3マスコット用スプライトテンプレート（テキスト分のみ）。
+- `chatgpt-creative/` — ChatGPT exportから創作関係の会話だけを抜き出したMarkdown（FFXV/KH二次創作、TRPGシナリオ、創作設定・キャラ考察）。選定基準は同フォルダのREADME参照。
 
 ## バイナリアセットについて
 
@@ -20,4 +21,4 @@ GitHub connectorのsnapshot pushはUTF-8テキストのみ対応のため、wav 
 
 ## 入れていないもの
 
-Discord bot（メンバーメモ・秘匿HO・状態ファイルを含む）、生成動画の中間素材、アバター・アップロード写真、ChatGPT export。
+Discord bot（メンバーメモ・秘匿HO・状態ファイルを含む）、生成動画の中間素材、アバター・アップロード写真、ChatGPT export原文（創作関係の抜粋のみ `chatgpt-creative/` に収録）。
