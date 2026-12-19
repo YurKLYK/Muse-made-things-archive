@@ -1,0 +1,12 @@
+target/
+build/
+build-*/
+cache/
+toolchain/
+card-*/
+*.tar.xz
+*.zip
+.env
+.env.*
+*.pem
+*.key

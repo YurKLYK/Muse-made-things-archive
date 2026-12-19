@@ -1,0 +1,18 @@
+[package]
+name = "prism-front-app"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "A prettier front-end for Prism Launcher. Reads Prism's data, delegates launching/editing to Prism itself."
+
+[[bin]]
+name = "prism-front"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+prism-core = { path = "../crates/prism-core" }

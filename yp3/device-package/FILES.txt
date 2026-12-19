@@ -1,0 +1,16 @@
+total 33188
+-rw-rw---- 1 root nogroup  2189026 Dec 12 09:32 materia-yp3-src-bt1.zip
+-rw-rw---- 1 root nogroup  2189819 Dec 12 11:04 materia-yp3-src-loop1.zip
+-rw-rw---- 1 root nogroup  2187049 Dec 12 08:56 materia-yp3-src-opt1.zip
+-rw-rw---- 1 root nogroup 12114756 Dec 12 06:47 rockbox-yp3-ff7mascot1-261212.tar.xz
+-rw-rw---- 1 root nogroup      103 Dec 12 06:47 rockbox-yp3-ff7mascot1-261212.tar.xz.sha256
+-rw-rw---- 1 root nogroup 12093772 Dec 12 07:07 rockbox-yp3-ff7materia2-261212.tar.xz
+-rw-rw---- 1 root nogroup      104 Dec 12 07:07 rockbox-yp3-ff7materia2-261212.tar.xz.sha256
+-rw-rw---- 1 root nogroup   792604 Dec 12 09:32 rockbox-yp3-materia-bt1-261212.tar.xz
+-rw-rw---- 1 root nogroup      104 Dec 12 09:32 rockbox-yp3-materia-bt1-261212.tar.xz.sha256
+-rw-rw---- 1 root nogroup   794484 Dec 12 11:04 rockbox-yp3-materia-loop1-261212.tar.xz
+-rw-rw---- 1 root nogroup      106 Dec 12 11:04 rockbox-yp3-materia-loop1-261212.tar.xz.sha256
+-rw-rw---- 1 root nogroup   792044 Dec 12 08:53 rockbox-yp3-materia-opt1-261212.tar.xz
+-rw-rw---- 1 root nogroup      105 Dec 12 08:53 rockbox-yp3-materia-opt1-261212.tar.xz.sha256
+-rw-rw---- 1 root nogroup   794316 Dec 12 08:55 rockbox-yp3-materia-opt1-perf-261212.tar.xz
+-rw-rw---- 1 root nogroup      110 Dec 12 08:55 rockbox-yp3-materia-opt1-perf-261212.tar.xz.sha256
