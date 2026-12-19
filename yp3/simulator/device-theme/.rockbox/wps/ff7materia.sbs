@@ -1,0 +1,7 @@
+# FFVII Materia SBS for YP3 (128x160): deep-blue title bar,
+# list area below. Menu colours come from ff7materia.cfg.
+%wd
+%Vi(-,0,16,-,-,1)
+%V(0,0,128,16,1)%Vb(000050)%Vf(38c8e8)
+%al %Lt%ar%bl%% %cH:%cM
+%V(0,15,128,1,1)%Vb(989aa8)
